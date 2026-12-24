@@ -32,6 +32,7 @@ const COMPANY_LINKS = [
 const LEGAL_LINKS = [
   { href: "/privacy", label: "Privacy policy" },
   { href: "/terms", label: "Terms of service" },
+  { href: "/delete-account", label: "Delete your account" },
 ];
 
 function FooterNavLink({
