@@ -28,6 +28,7 @@ export const privacyPolicyVersions: PrivacyPolicyData = {
         "Described device and blocklist sync via pauseward-api",
         "Updated third-party processors (Paystack, Google Play, Firebase where applicable)",
         "Described the Pauseward browser extension and that it keeps data on your device",
+        "Named the app and developer as they appear on Google Play",
       ],
     },
     {
@@ -45,6 +46,8 @@ export const privacyPolicyVersions: PrivacyPolicyData = {
     introduction: {
       title: "Introduction",
       content: `Pauseward ("we," "our," or "us") provides digital wellness software — including mobile apps, desktop clients, and a web dashboard — to help you block distractions and build healthier screen habits.
+
+Pauseward (previously listed as "Digital Detox") is developed and published by david-diginowsolutions, the developer named on our Google Play listing. In this policy, "Pauseward," "Digital Detox," "we," "our," and "us" refer to these apps and to david-diginowsolutions. This policy covers the Pauseward app for Android (com.davidmtundi.digitaldetox) and Pauseward TV for Android TV.
 
 This Privacy Policy explains what information we collect, how we use it, who we share it with, and the choices you have. It applies when you use Pauseward websites, applications, APIs, and related services (collectively, the "Service").
 
