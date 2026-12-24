@@ -222,7 +222,56 @@ Continued use of the Service after changes become effective constitutes acceptan
 };
 
 export const versionSpecificContent: Record<string, Partial<Record<string, string>>> = {
-  "2.0": {},
+  "2.0": {
+    "information-collection": `### Account information
+- Email address and password (for web accounts stored in our PostgreSQL database)
+- Account identifiers, subscription tier, and entitlement status
+- Firebase authentication identifiers on some mobile or legacy clients
+
+### Billing and payments
+- Checkout references, payment status, product purchased, and currency
+- Payment channel (for example M-Pesa or card) processed by Paystack
+- We do not store full card numbers or M-Pesa PINs on our servers
+
+### Device and sync data
+- Device platform, app version, timezone, and last-seen timestamps
+- Blocklist metadata (app identifiers and domains you choose to block — not in-app message content)
+- Focus session summaries and usage analytics you choose to sync
+
+### Technical and usage data
+- IP address, browser type, and diagnostic logs for security and reliability
+- Crash reports and performance metrics
+- Cookies or local storage tokens to keep you signed in on the web
+
+### Information we do not collect
+- Content inside other apps (messages, emails, browsing history within pages)
+- Contacts, photos, microphone, or camera (unless a future feature explicitly requests it and you consent)
+- Precise GPS location`,
+    "data-sharing": `We share information only when necessary:
+
+### Service providers
+- **Paystack** — payment processing (M-Pesa, cards)
+- **Google Play / Apple App Store** — in-app purchases where you buy through those stores
+- **Cloud hosting** — databases and API infrastructure for pauseward-api
+- **Firebase / Google Cloud** — optional legacy sync, marketing site configuration, or mobile auth where enabled
+
+### Legal and safety
+- When required by law, court order, or government request
+- To protect rights, safety, and security of users and Pauseward
+
+### Business transfers
+- If we merge, acquire, or sell assets, data may transfer subject to this policy
+
+We require processors to handle data only for our instructions and apply appropriate safeguards.`,
+    "data-retention": `We retain data while your account is active or as needed to provide the Service.
+
+After account deletion:
+- Account and profile data are removed from active systems within a reasonable period
+- Billing records may be kept longer where required for tax, accounting, or legal obligations
+- Anonymized analytics may be retained to improve the product
+
+You may request deletion by contacting support or through in-app settings where available.`,
+  },
   "1.0": {
     introduction: `This archived version applied to the DigitalDetox mobile application prior to the Pauseward rebrand. Current users are governed by version 2.0 unless otherwise agreed in writing.`,
   },

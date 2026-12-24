@@ -25,9 +25,12 @@ const SECTION_ICONS: Record<string, ReactNode> = {
   'changes-updates': <Eye className="h-5 w-5" />,
 };
 
+const CURRENT_VERSION =
+  privacyPolicyVersions.versions.find((v) => v.isCurrent)?.version ?? privacyPolicyVersions.versions[0].version;
+
 export default function PrivacyPage() {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
-  const [selectedVersion, setSelectedVersion] = useState('2.0');
+  const [selectedVersion, setSelectedVersion] = useState(CURRENT_VERSION);
   const [showVersionHistory, setShowVersionHistory] = useState(false);
   const { links } = useExternalLinks();
 
