@@ -1,5 +1,6 @@
 export const LEGAL_CONTACT_EMAIL = "privacy@pauseward.com";
 export const LEGAL_EFFECTIVE_DATE = "July 29, 2026";
+export const PRIVACY_EFFECTIVE_DATE = "December 24, 2026";
 
 export interface PrivacyVersion {
   version: string;
@@ -17,10 +18,22 @@ export interface PrivacyPolicyData {
 export const privacyPolicyVersions: PrivacyPolicyData = {
   versions: [
     {
+      version: "2.1",
+      effectiveDate: PRIVACY_EFFECTIVE_DATE,
+      lastUpdated: PRIVACY_EFFECTIVE_DATE,
+      isCurrent: true,
+      changes: [
+        "Explained that Android versions 3.0.8 and earlier sent browser searches and web addresses to our analytics, and that version 3.0.9 removes this",
+        "Listed what Google Analytics and Crashlytics receive, including approximate location",
+        "Explained how the camera is used to link a TV",
+        "Added a page with the steps to delete your account",
+      ],
+    },
+    {
       version: "2.0",
       effectiveDate: LEGAL_EFFECTIVE_DATE,
       lastUpdated: LEGAL_EFFECTIVE_DATE,
-      isCurrent: true,
+      isCurrent: false,
       changes: [
         "Rebranded to Pauseward across web, desktop, and mobile",
         "Documented PostgreSQL account storage and web email/password sign-in",
@@ -56,6 +69,7 @@ If you do not agree with this policy, please do not use the Service.`,
     "information-collection": {
       title: "Information We Collect",
       content: `### Account information
+- Your name, if you add one to your profile or sign in with Google
 - Email address and password (for web accounts stored in our PostgreSQL database)
 - Account identifiers, subscription tier, and entitlement status
 - Firebase authentication identifiers on some mobile or legacy clients
@@ -68,16 +82,24 @@ If you do not agree with this policy, please do not use the Service.`,
 ### Device and sync data
 - Device platform, app version, timezone, and last-seen timestamps
 - Blocklist metadata (app identifiers and domains you choose to block — not in-app message content)
-- Focus session summaries and usage analytics you choose to sync
+- Focus session summaries you choose to sync
+- Feedback you send us, with a contact email if you add one
 
 ### Technical and usage data
 - IP address, browser type, and diagnostic logs for security and reliability
-- Crash reports and performance metrics
+- Crash reports and diagnostics from our mobile apps, through Firebase Crashlytics
+- How you use our mobile apps, through Google Analytics for Firebase: screens and features used, and the apps you choose to block when you start a focus session
+- Device and app identifiers, and an approximate location (such as your city) that Google Analytics estimates from your connection
 - Cookies or local storage tokens to keep you signed in on the web
 
+### Web browsing on Android
+- To block websites, the Android app checks the address in your browser against your blocklist. From version 3.0.9, this check happens only on your device and the address is not sent to us
+- Versions 3.0.8 and earlier also sent browser searches and web addresses to our Google Analytics. Update to version 3.0.9 or later to stop this
+
 ### Information we do not collect
-- Content inside other apps (messages, emails, browsing history within pages)
-- Contacts, photos, microphone, or camera (unless a future feature explicitly requests it and you consent)
+- Content inside other apps (such as messages and emails)
+- Contacts, photos, or microphone recordings
+- Camera images: the camera is used only to scan the code that links your TV, and the picture stays on your device
 - Precise GPS location`,
     },
     "how-we-use": {
@@ -101,7 +123,7 @@ We do not sell your personal information.`,
 - **Paystack** — payment processing (M-Pesa, cards)
 - **Google Play / Apple App Store** — in-app purchases where you buy through those stores
 - **Cloud hosting** — databases and API infrastructure for pauseward-api
-- **Firebase / Google Cloud** — optional legacy sync, marketing site configuration, or mobile auth where enabled
+- **Google Firebase** — sign-in, usage analytics (Google Analytics), and crash reports (Crashlytics) in our mobile apps, and website hosting
 
 ### Legal and safety
 - When required by law, court order, or government request
@@ -177,7 +199,7 @@ After account deletion:
 - Billing records may be kept longer where required for tax, accounting, or legal obligations
 - Anonymized analytics may be retained to improve the product
 
-You may request deletion by contacting support or through in-app settings where available.`,
+You can delete your account in the app under Settings, then Profile, or by emailing us. The steps, and what is kept, are at pauseward.com/delete-account.`,
     },
     "international-users": {
       title: "International Users",
@@ -200,7 +222,56 @@ Continued use of the Service after changes become effective constitutes acceptan
 };
 
 export const versionSpecificContent: Record<string, Partial<Record<string, string>>> = {
-  "2.0": {},
+  "2.0": {
+    "information-collection": `### Account information
+- Email address and password (for web accounts stored in our PostgreSQL database)
+- Account identifiers, subscription tier, and entitlement status
+- Firebase authentication identifiers on some mobile or legacy clients
+
+### Billing and payments
+- Checkout references, payment status, product purchased, and currency
+- Payment channel (for example M-Pesa or card) processed by Paystack
+- We do not store full card numbers or M-Pesa PINs on our servers
+
+### Device and sync data
+- Device platform, app version, timezone, and last-seen timestamps
+- Blocklist metadata (app identifiers and domains you choose to block — not in-app message content)
+- Focus session summaries and usage analytics you choose to sync
+
+### Technical and usage data
+- IP address, browser type, and diagnostic logs for security and reliability
+- Crash reports and performance metrics
+- Cookies or local storage tokens to keep you signed in on the web
+
+### Information we do not collect
+- Content inside other apps (messages, emails, browsing history within pages)
+- Contacts, photos, microphone, or camera (unless a future feature explicitly requests it and you consent)
+- Precise GPS location`,
+    "data-sharing": `We share information only when necessary:
+
+### Service providers
+- **Paystack** — payment processing (M-Pesa, cards)
+- **Google Play / Apple App Store** — in-app purchases where you buy through those stores
+- **Cloud hosting** — databases and API infrastructure for pauseward-api
+- **Firebase / Google Cloud** — optional legacy sync, marketing site configuration, or mobile auth where enabled
+
+### Legal and safety
+- When required by law, court order, or government request
+- To protect rights, safety, and security of users and Pauseward
+
+### Business transfers
+- If we merge, acquire, or sell assets, data may transfer subject to this policy
+
+We require processors to handle data only for our instructions and apply appropriate safeguards.`,
+    "data-retention": `We retain data while your account is active or as needed to provide the Service.
+
+After account deletion:
+- Account and profile data are removed from active systems within a reasonable period
+- Billing records may be kept longer where required for tax, accounting, or legal obligations
+- Anonymized analytics may be retained to improve the product
+
+You may request deletion by contacting support or through in-app settings where available.`,
+  },
   "1.0": {
     introduction: `This archived version applied to the DigitalDetox mobile application prior to the Pauseward rebrand. Current users are governed by version 2.0 unless otherwise agreed in writing.`,
   },
