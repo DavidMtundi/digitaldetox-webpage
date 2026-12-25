@@ -1,6 +1,6 @@
 export const LEGAL_CONTACT_EMAIL = "privacy@pauseward.com";
 export const LEGAL_EFFECTIVE_DATE = "July 29, 2026";
-export const PRIVACY_EFFECTIVE_DATE = "December 24, 2026";
+export const PRIVACY_EFFECTIVE_DATE = "December 25, 2026";
 
 export interface PrivacyVersion {
   version: string;
@@ -27,6 +27,7 @@ export const privacyPolicyVersions: PrivacyPolicyData = {
         "Listed what Google Analytics and Crashlytics receive, including approximate location",
         "Explained how the camera is used to link a TV",
         "Added a page with the steps to delete your account",
+        "Explained what an accountability partner receives, if you choose to invite one",
       ],
     },
     {
@@ -124,6 +125,15 @@ We do not sell your personal information.`,
 - **Google Play / Apple App Store** — in-app purchases where you buy through those stores
 - **Cloud hosting** — databases and API infrastructure for pauseward-api
 - **Google Firebase** — sign-in, usage analytics (Google Analytics), and crash reports (Crashlytics) in our mobile apps, and website hosting
+
+### Accountability partner
+This is optional and off until you set it up. We share this only with the person you invite, by email:
+- **The invite** — your name, your note, and your email address
+- **Once they accept** — your daily limits, the limits you raise or remove, the apps you unblock, that you unblocked a website (never which one), and a weekly summary
+- **If blocking stops** — that it has been off for a day, or that we lost touch with your phone for about three days
+- **If you ask to remove them** — the message you write to them
+
+You can hide app names, and you can stop at any time. We keep your partner's name and email address to send these emails. Partners can stop the emails from any message they receive. We delete what was shared within 30 days of it ending, or when you delete your account.
 
 ### Legal and safety
 - When required by law, court order, or government request
