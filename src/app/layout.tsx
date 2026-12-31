@@ -1,24 +1,42 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SiteChrome from "@/components/layout/site-chrome";
 import ThemeScript from "@/components/theme-script";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// Fonts are stored in src/fonts so builds never depend on Google Fonts.
+// Both files are variable fonts holding the Latin characters.
+const plusJakartaSans = localFont({
+  src: "../fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-plus-jakarta",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  style: "normal",
   preload: true,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
 /** Display / headlines — soft geometry reads well on dark heroes and parent-facing copy */
-const sora = Sora({
-  subsets: ["latin"],
+const sora = localFont({
+  src: "../fonts/sora-latin.woff2",
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: "500 700",
+  style: "normal",
   preload: true,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
 const SITE_DESCRIPTION =
