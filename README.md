@@ -41,12 +41,15 @@ npm run dev
 
 ## 🚀 Deployment
 
-One Firebase project: **`digitaldetox-app`** (same as the Play Store app). Do not deploy this site to `detoxifyblocker`.
+The main Firebase project is **`digitaldetox-app`** (same as the Play Store app). `pauseward.com` is still served by the older **`detoxifyblocker`** project, so the site is deployed there too until that domain moves.
+
+Pushing to `main` runs the tests, builds the site and deploys it.
 
 GitHub Actions needs:
-- Secret `FIREBASE_SERVICE_ACCOUNT` — JSON for a **digitaldetox-app** service account with Firebase Hosting Admin
+- Secret `FIREBASE_SERVICE_ACCOUNT` — JSON for the **detoxifyblocker** deploy account, which updates `pauseward.com`
+- Secret `FIREBASE_SERVICE_ACCOUNT_DIGITALDETOX_APP` — JSON for a **digitaldetox-app** service account with Firebase Hosting Admin, Service Usage Consumer and API Keys Viewer. Until it is set, that deploy is skipped with a warning
 - Vars `NEXT_PUBLIC_FIREBASE_*` — Web app config from [Project settings](https://console.firebase.google.com/project/digitaldetox-app/settings/general)
-- `NEXT_PUBLIC_SITE_URL=https://pauseward.app`
+- `NEXT_PUBLIC_SITE_URL` — optional, defaults to `https://pauseward.com`
 
 After adding a Hosting site named `digitaldetox-app` and attaching `pauseward.app`:
 
@@ -63,9 +66,9 @@ Site: https://digitaldetox-app.web.app (and https://pauseward.app once DNS is po
 - A record `@` → `199.36.158.100`
 - TXT record `@` → `hosting-site=digitaldetox-app`
 
-Leave `pauseward.com` on `detoxifyblocker` until you are ready to cut that domain over (it is still live there).
+Leave `pauseward.com` on `detoxifyblocker` until you are ready to cut that domain over (it is still live there). After the move, remove the `detoxifyblocker` step from `.github/workflows/deploy-hosting.yml` and update `src/lib/firebase-project.test.ts`.
 
-GitHub Actions (`DavidMtundi/digitaldetox-webpage`) must use a **digitaldetox-app** Hosting service account in secret `FIREBASE_SERVICE_ACCOUNT`, and these repository variables:
+GitHub Actions (`DavidMtundi/digitaldetox-webpage`) also needs these repository variables:
 
 - `NEXT_PUBLIC_FIREBASE_API_KEY` = `AIzaSyC06gi5ui80gtwm-Tk7iDT8WBArZ211MBs`
 - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` = `digitaldetox-app.firebaseapp.com`
@@ -73,7 +76,7 @@ GitHub Actions (`DavidMtundi/digitaldetox-webpage`) must use a **digitaldetox-ap
 - `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` = `digitaldetox-app.firebasestorage.app`
 - `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` = `356083145385`
 - `NEXT_PUBLIC_FIREBASE_APP_ID` = `1:356083145385:web:0cc80dbaf8a70051eae7b8`
-- `NEXT_PUBLIC_SITE_URL` = `https://pauseward.app`
+- `NEXT_PUBLIC_PAUSEWARD_API_URL` = `https://api.pauseward.com`
 
 Firestore **rules** are not deployed from this repo. Canonical rules live in DigitalDetox (`DigitalDetox/firestore.rules`).
 
