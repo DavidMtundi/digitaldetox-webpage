@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "digitaldetox-app",
     "public": "out",
     "ignore": [
       "firebase.json",
