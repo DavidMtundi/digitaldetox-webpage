@@ -7,10 +7,7 @@ import StatBar from "@/components/marketing/stat-bar";
 import PlatformBento from "@/components/marketing/platform-bento";
 import PlatformJumpNav from "@/components/marketing/platform-jump-nav";
 import RevealOnScroll from "@/components/marketing/reveal-on-scroll";
-import {
-  PlugHeroCtaPrimary,
-  PlugHeroCtaSecondary,
-} from "@/components/marketing/plug-style-hero";
+import DownloadHeroActions from "@/components/marketing/download-hero-actions";
 import { MARKETING_PROOF_STATS } from "@/lib/marketing-content";
 import { useExternalLinks } from "@/hooks/useExternalLinks";
 import { Cloud, MonitorSmartphone } from "lucide-react";
@@ -32,8 +29,7 @@ export default function DownloadPage() {
         subtitle="Phone, laptop, or TV — download once and carry the habits you're building everywhere, not just on one device."
         size="compact"
       >
-        <PlugHeroCtaPrimary href="#platforms">Choose your app</PlugHeroCtaPrimary>
-        <PlugHeroCtaSecondary href="/pricing">View pricing</PlugHeroCtaSecondary>
+        <DownloadHeroActions links={links.downloadLinks} />
       </PageHero>
 
       <StatBar stats={MARKETING_PROOF_STATS} />
